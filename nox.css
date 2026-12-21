@@ -1,0 +1,61 @@
+
+@font-face { font-family: Jersey; src: url("Jersey.ttf") format("truetype"); font-display: swap }
+* { box-sizing: border-box }
+body { margin: 0; font: 1.1rem/1.65 system-ui, sans-serif; color: #17213f;
+       background: #fffbef; overflow-wrap: anywhere }
+header, footer { background: #101935; color: #fff5d5 }
+header { border-bottom: .35rem solid #f8c954 }
+.wrap, main { width: min(100% - 2rem, 45rem); margin-inline: auto; padding-block: 1.4rem }
+header .wrap, nav, .brand { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.3rem }
+header .wrap { justify-content: space-between }
+.brand { color: #fff5d5; font: 2.5rem/1 Jersey, monospace; gap: .8rem; flex-wrap: nowrap; text-decoration: none }
+img { border-radius: .75rem; box-shadow: 0 3px #5847a6 }
+a { color: #2845a5; text-underline-offset: .2em; text-decoration-thickness: .09em }
+header a, footer a { color: #83f4d0 }
+nav a, footer a, summary { display: inline-block; padding-block: .6rem; min-height: 44px }
+a:hover { text-decoration-thickness: .15em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.skip:focus { display: block; padding: 1rem }
+.draft { background: #ffde84; padding: .8rem 1.1rem; border-inline-start: .35rem solid #a95018 }
+h1, h2 { line-height: 1.22; text-wrap: balance; color: #141d45 }
+h1 { font-size: clamp(1.9rem, 6vw, 2.85rem); letter-spacing: -.025em }
+h2 { margin-top: 2rem; font-size: 1.42rem; scroll-margin-top: 1rem }
+h2::before { content: ""; display: inline-block; width: .55em; height: .55em; background: #167968;
+             margin-right: .55em; box-shadow: .14em .14em #f8c954 }
+strong { color: #303e83 }
+li + li { margin-top: .5rem }
+details { border-block: 1px solid #bbb9cb }
+summary { display: list-item; cursor: pointer; font-weight: 700; color: #2845a5 }
+details a { display: block; padding: .35rem 0 }
+address { font-style: normal }
+.welcome, .tour { color: #fff5d5; background: radial-gradient(ellipse at top, #283c71, #101935 85%) }
+.welcome { min-height: 100vh; display: grid; grid-template-columns: minmax(0,1fr);
+           align-content: center; text-align: center }
+.welcome h1 { font: clamp(5rem,15vw,9rem)/.95 Jersey, monospace; color: #ffde84; margin: .15em 0 }
+.welcome nav { justify-content: center; margin: 1.5rem 0 }
+.welcome a { color: #83f4d0 }
+.welcome .draft, .tour .draft { color: #17213f }
+.welcome .cta, .tour .cta { display: inline-block; padding: .6rem 1.3rem; background: #83f4d0; color: #101935;
+                 box-shadow: 0 4px #23a890; font-weight: 700; border-radius: .45rem; text-decoration: none }
+.cta:hover { text-decoration: underline }
+.cta:focus-visible { outline-color: #ffde84; outline-offset: 6px }
+.tour main { width: min(100% - 2rem, 63rem) }
+.tour h1, .tour h2 { color: #ffde84; font: clamp(2.6rem,6vw,4.7rem)/.97 Jersey, monospace; margin: .25em 0 }
+.tour h2 { font-size: clamp(2.3rem,5vw,3.3rem) }
+.tour h2::before { content: none }
+.tag { color: #83f4d0; font-weight: 700 }
+.feature { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; align-items: center; padding: 2rem 0 }
+.feature img { width: 100%; max-width: 22rem; height: auto; margin: auto; image-rendering: pixelated }
+.feature + .feature { border-top: 1px solid #5366a0 }
+@media (min-width: 43rem) {
+  .feature:nth-of-type(even) img { grid-area: 1 / 1 }
+}
+@media (max-width: 42.999rem) {
+  .feature { grid-template-columns: minmax(0,1fr); gap: 1.5rem }
+}
+@media print {
+  header, summary, details, .skip, .top { display: none }
+  body, footer, footer a, .tour, .tour h1, .tour h2, .tag, .welcome, .welcome h1, .welcome a { color: black; background: white }
+  h2 { break-after: avoid }
+}
